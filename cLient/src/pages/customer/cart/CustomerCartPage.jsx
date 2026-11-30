@@ -1018,7 +1018,7 @@ const CustomerCartPage = () => {
                 <div className="w-full flex flex-col items-center text-center space-y-4">
                   <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 w-full text-xs text-blue-900 font-semibold space-y-1">
                     <p className="text-[10px] text-blue-600 font-bold uppercase">Order Information</p>
-                    <p>Order No: #{activePaymentOrder.id}</p>
+                    <p>Item: {activePaymentOrder.items?.[0]?.name || 'Order'}{activePaymentOrder.items?.length > 1 ? ` +${activePaymentOrder.items.length - 1} more` : ''}</p>
                     <p>Customer Name: {activePaymentOrder.customerName}</p>
                     <p className="text-sm font-extrabold mt-1">Amount Due: {formatCurrency(activePaymentOrder.total)}</p>
                   </div>
@@ -1151,8 +1151,8 @@ const CustomerCartPage = () => {
                       <strong className="text-base text-emerald-700 font-extrabold">{formatCurrency(activePaymentOrder.total)}</strong>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-slate-500 text-[11px]">Order Number</span>
-                      <span className="font-bold text-slate-800">#{activePaymentOrder.id}</span>
+                      <span className="text-slate-500 text-[11px]">Customer</span>
+                      <span className="font-bold text-slate-800">{activePaymentOrder.customerName || 'Customer'}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-500 text-[11px]">Payment Gateway</span>

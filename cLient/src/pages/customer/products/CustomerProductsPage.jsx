@@ -316,7 +316,7 @@ const CustomerProductsPage = () => {
                   <div className="flex flex-wrap items-baseline gap-2 pt-4 mb-5">
                     {promoPrice ? (
                       <>
-                        <span className="text-2xl font-black text-blue-600 tracking-tight">
+                        <span className="text-2xl font-bold text-blue-600 tracking-tight">
                           {formatCurrency(promoPrice)}
                         </span>
                         <span className="text-sm text-neutral-400 line-through decoration-red-400 decoration-2 font-semibold">
@@ -329,7 +329,7 @@ const CustomerProductsPage = () => {
                         )}
                       </>
                     ) : (
-                      <span className="text-2xl font-black text-blue-600 tracking-tight">
+                      <span className="text-2xl font-bold text-blue-600 tracking-tight">
                         {formatCurrency(product.price)}
                       </span>
                     )}

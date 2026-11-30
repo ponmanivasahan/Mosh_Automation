@@ -69,6 +69,7 @@ const PublicNavbar = () => {
           >
             <button 
               type="button"
+              onClick={() => setSolutionsDropdownOpen((prev) => !prev)}
               className={`public-nav-link dropdown-toggle ${isActive('/solutions') ? 'active' : ''}`}
               aria-expanded={solutionsDropdownOpen}
             >
@@ -92,10 +93,6 @@ const PublicNavbar = () => {
               </div>
             )}
           </div>
-
-          <Link to="/blog" className={`public-nav-link ${isActive('/blog') ? 'active' : ''}`}>
-            Knowledge Base
-          </Link>
         </nav>
 
         {/* Right Action: Portal Access */}
@@ -161,14 +158,6 @@ const PublicNavbar = () => {
                 {sol.name}
               </Link>
             ))}
-
-            <Link 
-              to="/blog" 
-              className={`mobile-nav-link ${isActive('/blog') ? 'active' : ''}`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Educational Articles & Guides
-            </Link>
 
             <div className="mobile-portal-wrap">
               <Link 

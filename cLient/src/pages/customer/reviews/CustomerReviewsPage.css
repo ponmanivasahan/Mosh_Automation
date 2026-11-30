@@ -49,7 +49,7 @@
 
 .cr-main-heading {
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.025em;
   margin: 0 0 6px;
@@ -85,7 +85,7 @@
 
 .cr-big-score {
   font-size: 56px;
-  font-weight: 900;
+  font-weight: 700;
   color: #0f172a;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -191,7 +191,7 @@
 
 .cr-total-big-num {
   font-size: 28px;
-  font-weight: 900;
+  font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.02em;
 }
@@ -209,7 +209,7 @@
 
 .cr-feedbacks-title {
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.015em;
   margin: 0;

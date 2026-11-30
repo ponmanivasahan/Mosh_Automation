@@ -398,7 +398,7 @@ const AdminInvoicesPage = () => {
                   </div>
                   <div className="flex-1 flex flex-col items-end justify-center">
                     <span className="text-xs font-bold text-blue-700">Grand Total</span>
-                    <span className="text-3xl font-black text-blue-900">{formatCurrency(calculations.grandTotal)}</span>
+                    <span className="text-3xl font-bold text-blue-900">{formatCurrency(calculations.grandTotal)}</span>
                     <span className="text-[10px] text-blue-600 mt-1 italic text-right">{calculations.amountInWords}</span>
                   </div>
                 </div>

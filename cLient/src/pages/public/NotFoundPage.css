@@ -20,7 +20,7 @@
 
 .not-found-code {
   font-size: 80px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
   color: #0080ff;
   letter-spacing: -0.04em;
@@ -30,7 +30,7 @@
 
 .not-found-title {
   font-size: 28px;
-  font-weight: 900;
+  font-weight: 700;
   color: #0f172a;
   margin: 0 0 14px;
 }

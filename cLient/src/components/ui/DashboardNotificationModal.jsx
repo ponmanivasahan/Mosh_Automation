@@ -1,6 +1,19 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, CheckCheck, ArrowRight, X, Clock } from 'lucide-react';
 import { formatDateTime } from '../../utils/format';
+import { getOrders } from '../../utils/storage';
+
+const formatNotificationText = (item) => {
+  const msg = item?.message || '';
+  const match = msg.match(/Order #([a-zA-Z0-9_-]+)/);
+  if (!match) return msg;
+  const orderId = match[1];
+  const ord = getOrders().find((o) => o.id === orderId);
+  const label = ord?.customerName
+    ? `${ord.customerName}${ord.customerPhone ? ` (${ord.customerPhone})` : ''}`
+    : (ord?.customerPhone || 'Customer');
+  return msg.replace(/Order #[a-zA-Z0-9_-]+/, `Order for ${label}`);
+};
 
 export default function DashboardNotificationModal({
   notifications = [],
@@ -14,7 +27,7 @@ export default function DashboardNotificationModal({
     <AnimatePresence>
       {isOpen && active && (
         <motion.div
-          className="fixed bottom-5 right-5 z-50 w-[min(390px,calc(100vw-24px))]"
+          className="fixed bottom-24 right-6 z-50 w-[min(390px,calc(100vw-24px))]"
           initial={{ opacity: 0, y: 28, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.94 }}
@@ -52,7 +65,7 @@ export default function DashboardNotificationModal({
                   {active.title || 'Update Received'}
                 </h4>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  {active.message}
+                  {formatNotificationText(active)}
                 </p>
                 {active.createdAt && (
                   <p className="text-[10px] text-slate-400 mt-1.5 flex items-center gap-1">

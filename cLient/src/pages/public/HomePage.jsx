@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Zap, 
   Droplet, 
@@ -23,6 +24,7 @@ import PublicFooter from '../../components/public/PublicFooter';
 import HomeSignInModal from '../../components/public/HomeSignInModal';
 import { useAuth } from '../../utils/AuthContext';
 import { defaultProducts } from '../../data/defaults';
+import { API_URL } from '../../utils/api';
 import { productSlugMap, productTechnicalData } from '../../data/productSlugs';
 import { setSEO, getOrganizationSchema, getWebSiteSchema, getFAQSchema } from '../../utils/seoHelper';
 import './HomePage.css';
@@ -30,6 +32,39 @@ import './HomePage.css';
 const HomePage = () => {
   const { session, authLoading } = useAuth();
   const [showSignInPopup, setShowSignInPopup] = useState(false);
+  const [heroProducts, setHeroProducts] = useState(() =>
+    defaultProducts.filter((p) => Boolean(p.image))
+  );
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch(`${API_URL}/api/products`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (mounted && data?.success && Array.isArray(data.products)) {
+          const withImages = data.products.filter((p) => Boolean(p.image));
+          if (withImages.length > 0) setHeroProducts(withImages);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (heroProducts.length <= 1) return;
+    const timer = setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroProducts.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [heroProducts.length]);
+
+  const activeHeroProduct = heroProducts[heroSlideIdx % Math.max(1, heroProducts.length)] || {
+    image: '/Auto_Change_WaterLevel_Controller.png',
+    name: 'Auto Change Water Level Controller'
+  };
 
   useEffect(() => {
     if (authLoading || session) return;
@@ -170,12 +205,41 @@ const HomePage = () => {
                   <span className="live-status-dot" />
                   <span className="live-status-text">Smart Water Telemetry Active</span>
                 </div>
-                <div className="hero-image-wrap">
-                  <img 
-                    src="/Auto_Change_WaterLevel_Controller.png" 
-                    alt="Auto Change Water Level Controller by MOSH Automation" 
-                    className="hero-product-img" 
-                  />
+                <div className="hero-image-wrap relative overflow-hidden flex flex-col items-center justify-center">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeHeroProduct.id || activeHeroProduct.image}
+                      src={activeHeroProduct.image}
+                      alt={`${activeHeroProduct.name} by MOSH Automation`}
+                      className="hero-product-img"
+                      initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                    />
+                  </AnimatePresence>
+                </div>
+                <div className="flex flex-col items-center gap-2 pb-3 px-4">
+                  <p className="text-xs font-bold text-slate-700 truncate max-w-full text-center">
+                    {activeHeroProduct.name}
+                  </p>
+                  {heroProducts.length > 1 && (
+                    <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                      {heroProducts.map((p, idx) => (
+                        <button
+                          key={p.id || idx}
+                          type="button"
+                          onClick={() => setHeroSlideIdx(idx)}
+                          aria-label={`Show ${p.name}`}
+                          className={`h-1.5 rounded-full transition-all ${
+                            idx === heroSlideIdx % heroProducts.length
+                              ? 'w-5 bg-blue-600'
+                              : 'w-1.5 bg-slate-200 hover:bg-slate-300'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="hero-visual-footer">
                   <div className="hero-spec-pill">

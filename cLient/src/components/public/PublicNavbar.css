@@ -58,7 +58,7 @@
 
 .public-brand-name {
   font-size: 19px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -142,7 +142,17 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  z-index: 60;
   animation: dropdownFadeIn 0.18s ease-out;
+}
+
+.solutions-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
 }
 
 @keyframes dropdownFadeIn {

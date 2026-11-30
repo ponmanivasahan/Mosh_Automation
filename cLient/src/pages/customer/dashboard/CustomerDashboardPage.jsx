@@ -76,8 +76,18 @@ const CustomerDashboardPage = () => {
           });
       } catch {}
 
+      const userOrderIds = new Set(userOrders.map((o) => o.id));
+      const adminOnlyTitlePattern = /^(new customer|new estimation|order paid|order completed)/i;
+
       getNotifications()
-        .filter((n) => !n.read && (!n.targetPhone || n.targetPhone === session?.phone))
+        .filter((n) => {
+          if (n.read) return false;
+          if (n.targetPhone) return n.targetPhone === session?.phone;
+          if (n.orderId && userOrderIds.has(n.orderId)) {
+            return !adminOnlyTitlePattern.test((n.title || "").trim());
+          }
+          return false;
+        })
         .forEach((n) => {
           pendingList.push({
             id: n.id,
