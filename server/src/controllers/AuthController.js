@@ -389,10 +389,10 @@ const refreshToken = async (req, res) => {
     // Reuse detection: If token is already revoked, potential token theft! Revoke all tokens for this user.
     if (record.revoked) {
       await pool.query('UPDATE refresh_tokens SET revoked = TRUE WHERE user_id = ?', [record.user_id]);
-      res.clearCookie('accessToken', getCookieOptions(0));
-      res.clearCookie('token', getCookieOptions(0));
-      res.clearCookie('refreshToken', getCookieOptions(0));
-      res.clearCookie('mosh_csrf_token', getCookieOptions(0, false));
+      res.clearCookie('accessToken', getCookieOptions(req, 0));
+      res.clearCookie('token', getCookieOptions(req, 0));
+      res.clearCookie('refreshToken', getCookieOptions(req, 0));
+      res.clearCookie('mosh_csrf_token', getCookieOptions(req, 0, false));
       return res.status(401).json({
         success: false,
         code: 'TOKEN_REVOKED',
