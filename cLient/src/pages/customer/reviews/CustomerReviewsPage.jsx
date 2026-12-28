@@ -22,6 +22,7 @@ import { API_URL } from '../../../utils/api';
 import { useAuth } from '../../../utils/AuthContext';
 import { customerLinks } from '../../../utils/customerLinks';
 import ReviewModal from '../../../components/reviews/ReviewModal';
+import GoogleReviewsSection from '../../../components/reviews/GoogleReviewsSection';
 import './CustomerReviewsPage.css';
 
 const getTimeAgo = (dateInput) => {
@@ -525,6 +526,8 @@ const CustomerReviewsPage = () => {
             </button>
           </div>
         )}
+
+        <GoogleReviewsSection compact />
 
         {/* Write a Review Modal */}
         <ReviewModal

@@ -6,11 +6,13 @@ const {
   updateReview, 
   replyReview, 
   toggleFeatured, 
-  deleteReview 
+  deleteReview,
+  getGoogleReviews
 } = require('../controllers/ReviewsController');
 const { authenticate, authorizeAdmin } = require('../middleware/auth');
 
 router.get('/', getReviews);
+router.get('/google', getGoogleReviews);
 router.post('/', authenticate, createReview);
 router.put('/:id', authenticate, updateReview);
 router.patch('/:id/reply', authenticate, authorizeAdmin, replyReview);

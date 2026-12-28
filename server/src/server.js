@@ -59,7 +59,7 @@ if (helmet) {
           "https://api.razorpay.com",
           "https://lumberjack.razorpay.com",
           "https://mosh-automation.vercel.app",
-          "https://mosh-automation.onrender.com",
+          "https://cj0qpfh2-5000.inc1.devtunnels.ms",
           "http://localhost:*",
           "http://127.0.0.1:*"
         ],

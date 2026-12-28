@@ -38,18 +38,18 @@ const getApiUrl = () => {
     if (envUrl && !isUrlLocal(envUrl)) {
       return envUrl.replace(/\/+$/, '');
     }
-    return 'https://mosh-automation.onrender.com';
+    return 'https://cj0qpfh2-5000.inc1.devtunnels.ms';
   }
 
   // If explicitly configured, use it (sanitized for production)
   if (envUrl) {
     if (isBrowser && !isPageLocal && !isPageIp && isUrlLocal(envUrl)) {
-      return isPageRender ? window.location.origin : 'https://mosh-automation.onrender.com';
+      return isPageRender ? window.location.origin : 'https://cj0qpfh2-5000.inc1.devtunnels.ms';
     }
     return envUrl.replace(/\/+$/, '');
   }
   
-  return 'https://mosh-automation.onrender.com';
+  return 'https://cj0qpfh2-5000.inc1.devtunnels.ms';
 };
 
 export const API_URL = getApiUrl();
@@ -132,7 +132,7 @@ if (typeof window !== 'undefined') {
       resource.startsWith('/api') ||
       resource.startsWith('http://localhost:5001/api') ||
       resource.startsWith('http://127.0.0.1:5001/api') ||
-      resource.startsWith('https://mosh-automation.onrender.com/api')
+      resource.startsWith('https://cj0qpfh2-5000.inc1.devtunnels.ms/api')
     );
 
     if (isTargetApi) {

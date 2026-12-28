@@ -22,6 +22,7 @@ import {
 import PublicNavbar from '../../components/public/PublicNavbar';
 import PublicFooter from '../../components/public/PublicFooter';
 import HomeSignInModal from '../../components/public/HomeSignInModal';
+import GoogleReviewsSection from '../../components/reviews/GoogleReviewsSection';
 import { useAuth } from '../../utils/AuthContext';
 import { defaultProducts } from '../../data/defaults';
 import { API_URL } from '../../utils/api';
@@ -534,6 +535,8 @@ const HomePage = () => {
             </div>
           </div>
         </section>
+
+        <GoogleReviewsSection />
       </main>
 
       <PublicFooter />

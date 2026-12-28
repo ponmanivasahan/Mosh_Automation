@@ -143,11 +143,103 @@ const deleteReview = async (req, res) => {
   }
 };
 
+// 6-hour in-memory cache for Google Places API responses
+let googleReviewsCache = {
+  expiresAt: 0,
+  payload: null
+};
+
+const GOOGLE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const DEFAULT_GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=MOSH+Automation+Coimbatore';
+
+const getGoogleReviews = async (req, res) => {
+  const apiKey = (process.env.GOOGLE_PLACES_API_KEY || '').trim();
+  const placeId = (process.env.GOOGLE_PLACE_ID || '').trim();
+  const fallbackUrl = (process.env.GOOGLE_REVIEWS_URL || DEFAULT_GOOGLE_MAPS_URL).trim();
+
+  if (!apiKey || !placeId) {
+    return res.json({
+      success: true,
+      configured: false,
+      rating: null,
+      totalRatings: 0,
+      googleMapsUrl: fallbackUrl,
+      reviews: []
+    });
+  }
+
+  if (googleReviewsCache.payload && Date.now() < googleReviewsCache.expiresAt) {
+    return res.json(googleReviewsCache.payload);
+  }
+
+  try {
+    const url = new URL('https://maps.googleapis.com/maps/api/place/details/json');
+    url.searchParams.set('place_id', placeId);
+    url.searchParams.set('fields', 'name,rating,user_ratings_total,url,reviews');
+    url.searchParams.set('reviews_sort', 'newest');
+    url.searchParams.set('key', apiKey);
+
+    const response = await fetch(url.toString());
+    const data = await response.json();
+
+    if (!response.ok || data.status !== 'OK' || !data.result) {
+      return res.json({
+        success: true,
+        configured: false,
+        rating: null,
+        totalRatings: 0,
+        googleMapsUrl: fallbackUrl,
+        reviews: [],
+        notice: data?.error_message || data?.status || 'Unable to load Google Reviews'
+      });
+    }
+
+    const result = data.result;
+    const payload = {
+      success: true,
+      configured: true,
+      placeName: result.name || 'MOSH Automation',
+      rating: typeof result.rating === 'number' ? result.rating : null,
+      totalRatings: Number(result.user_ratings_total) || 0,
+      googleMapsUrl: result.url || fallbackUrl,
+      reviews: Array.isArray(result.reviews)
+        ? result.reviews.map((r, idx) => ({
+            id: `g-${r.time || idx}`,
+            authorName: r.author_name || 'Google User',
+            profilePhotoUrl: r.profile_photo_url || '',
+            rating: Number(r.rating) || 5,
+            relativeTimeDescription: r.relative_time_description || 'Recently',
+            text: r.text || '',
+            time: r.time || 0
+          }))
+        : []
+    };
+
+    googleReviewsCache = {
+      expiresAt: Date.now() + GOOGLE_CACHE_TTL_MS,
+      payload
+    };
+
+    return res.json(payload);
+  } catch (error) {
+    console.error('getGoogleReviews error:', error);
+    return res.json({
+      success: true,
+      configured: false,
+      rating: null,
+      totalRatings: 0,
+      googleMapsUrl: fallbackUrl,
+      reviews: []
+    });
+  }
+};
+
 module.exports = {
   getReviews,
   createReview,
   updateReview,
   replyReview,
   toggleFeatured,
-  deleteReview
+  deleteReview,
+  getGoogleReviews
 };

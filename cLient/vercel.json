@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://mosh-automation.onrender.com/api/:path*"
+      "destination": "https://cj0qpfh2-5000.inc1.devtunnels.ms/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://mosh-automation.onrender.com/uploads/:path*"
+      "destination": "https://cj0qpfh2-5000.inc1.devtunnels.ms/uploads/:path*"
     },
     {
       "source": "/(.*)",
